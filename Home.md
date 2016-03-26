@@ -111,15 +111,4 @@ build_flags = -93 -explicit
 sources = another_library/foo.vhd another_library/bar.vhd
 ```
 
----
-
-## Known issues
-
-### Detection of built-in libraries
-
-Built-in libraries are statically defined, which means that things will break on
-different environments. We can either use the compiler to get them somehow or
-create an option for the user to set manually. Using the compiler is the preferred
-approach.
-
 [ConfigParser]: https://docs.python.org/2/library/configparser.html
