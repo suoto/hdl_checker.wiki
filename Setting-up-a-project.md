@@ -1,5 +1,7 @@
 # Setting up a project
 
+[![Analytics](https://ga-beacon.appspot.com/UA-68153177-4/hdl_checker/wiki/Setting-up-a-project.md?pixel)](https://github.com/suoto/hdl_checker)
+
 * [Using JSON file](#using-json-file)
 * [Using legacy `prj` file](#using-legacy-prj-file)
 * [Compilers' default flags](#compilers-default-flags)

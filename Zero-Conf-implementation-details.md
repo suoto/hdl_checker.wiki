@@ -1,5 +1,7 @@
 # Zero conf
 
+[![Analytics](https://ga-beacon.appspot.com/UA-68153177-4/hdl_checker/wiki/Zero-Conf-implementation-details.md?pixel)](https://github.com/suoto/hdl_checker)
+
 This article details how HDL Code Checker implements elements of auto project
 layout inference, aka zero configuration.
 
