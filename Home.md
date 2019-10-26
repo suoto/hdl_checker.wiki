@@ -5,4 +5,4 @@
 * How-to
   * [Setting up a project](setting-up-a-project)
 * Internals
-  * [Details on the zero config implementation](Zero-Conf-implementation-details.md)
+  * [Details on the zero config implementation](Zero-Conf-implementation-details)
