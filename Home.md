@@ -1,4 +1,4 @@
-# `hdlcc` wiki
+# HDL Checker wiki
 
 [![Analytics](https://ga-beacon.appspot.com/UA-68153177-4/hdl_checker/wiki?pixel)](https://github.com/suoto/hdl_checker)
 
