@@ -17,12 +17,17 @@ Because automatic library discovery might be incorrect, one can use a JSON
 configuration file to list files or to hint those which libraries were guessed
 incorrectly.
 
-Please note that if a configuration file is specified, no search is done, so even
-though the file can specify paths with or without a library, it should specify
-*all* paths.
+**Notes:**
 
-If a configuration file *is specified*, HDL Checker will try to decode it as
-JSON first and, if that fails, will parse as `prj`.
+* Glob patterns follow Python's `glob` module, which has a slightly different
+  behavior in Python 2.7 and 3.x. For more info, see
+  https://docs.python.org/library/glob.html
+* If a configuration file is specified, no search is done, so even though the
+  file can specify paths with or without a library, it should specify *all*
+  paths.
+* Legacy project file format does not support listing files without libraries.
+* If a configuration file *is specified*, HDL Checker will try to decode it as
+  JSON first and, if that fails, will parse as `prj`.
 
 Changes on this behavior will be reflected on this page.
 
@@ -44,19 +49,25 @@ configuration files follow "regular" JSON.
   "sources": [
 
     /*
-     * Sources can be defined solely by their paths. Absolute paths are
-     * unchanged, relative paths are made absolute by using the path to the
-     * configuration file. Sources imported from an included file will follow
-     * the same principle but using the path to the included path.
+     * Sources can be defined solely by their individual paths or glob patterns.
+     * Absolute paths are unchanged, relative paths are made absolute by using
+     * the path to the configuration file. Sources imported from an included file
+     * will follow the same principle but using the path to the included path.
      */
-    "/path/to/file_0",
+    "/some/vhdl/file.vhd",
+    "/some/verilog/file.v",
+    "/some/systemverilog/file.sv",
+    "/vhdl/files/only/*.vhd",
+    "/all/files/recursively/**/*",
 
     /*
      * Tuples can be used to add more info on the path. First element of the
      * tuple must the a string with the path, second element is optional
      * (defaults to an empty dictionary). Dictionary can specify the path's
-     * library ({"library": "name_of_the_library"}, special compile
+     * library ({"library": "name_of_the_library"}), special compile
      * flags({"flags": ["flag_1", "flag_2"]}) or both.
+     *
+     * Glob patters are also supported here.
      */
     [ "/path/with/library/and/flags", { "library": "foo", "flags": ["-2008"] } ],
     [ "/path/with/library",           { "library": "foo" } ],
@@ -67,7 +78,22 @@ configuration files follow "regular" JSON.
    * Extra config files to be added to the project (optional, defaults to [])
    * If specificed, must be a list of stings.
    */
-  "include": [ "/path/to/another/json/file" ],
+    "include": [
+        // Includes a path directly
+        "/path/to/another/json/file.json",
+
+        /*
+         * Including a folder is also possible. If the folder constains a file
+         * whose name matches the HDL_CHECKER_DEFAULT_PROJECT_FILE environment
+         * variable (see below), the file will be used. If the config file does
+         * not contain the "sources" key, HDL Checker will search the folder for
+         * files.
+         *
+         * If no such file is found, the path is searched for sources (which
+         * includes subfolders)
+         */
+        "/search/this/path/"
+    ],
 
   /*
    * Language / scope specific info (optional, defaults to {}). Setting these,
