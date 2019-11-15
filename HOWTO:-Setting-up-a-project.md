@@ -22,12 +22,12 @@ incorrectly.
 * Glob patterns follow Python's `glob` module, which has a slightly different
   behavior in Python 2.7 and 3.x. For more info, see
   https://docs.python.org/library/glob.html
-* If a configuration file is specified, no search is done, so even though the
-  file can specify paths with or without a library, it should specify *all*
-  paths.
-* Legacy project file format does not support listing files without libraries.
+* If a configuration file is specified, HDL Checker will not search the root
+  directory automatically. To search for files, you can specify folders in the
+  `include` key of the config file
+* Legacy project file format does not support listing files without libraries
 * If a configuration file *is specified*, HDL Checker will try to decode it as
-  JSON first and, if that fails, will parse as `prj`.
+  JSON first and, if that fails, will parse as `prj`
 
 Changes on this behavior will be reflected on this page.
 
