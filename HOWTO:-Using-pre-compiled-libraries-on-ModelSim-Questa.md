@@ -1,5 +1,7 @@
 # Using pre compiled libraries on ModelSim/Questa
 
+[![Analytics](https://ga-beacon.appspot.com/UA-68153177-4/hdl_checker/wiki/HOWTO:-Using-pre-compiled-libraries-on-ModelSim-Questa.md?pixel)](https://github.com/suoto/hdl_checker)
+
 You don't need to include vendor libraries' HDL sources on the config file to
 make HDL Checker aware of them -- they can be picked up automatically.
 
