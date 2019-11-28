@@ -185,19 +185,28 @@ compiler being used:
 
 * ModelSim
 
-| Compiler      | ModelSim                                                       |
-| :---:         | :---                                                           |
-| VHDL          | `-lint -pedanticerrors -check_synthesis -rangecheck -explicit` |
-| Verilog       | `-lint -pedanticerrors -hazards`                               |
-| SystemVerilog | `-lint -pedanticerrors -hazards`                               |
+| Language              | Scope        | Flags                                                |
+| :---:                 | :---:        | :---                                                 |
+| VHDL                  | Global       | `-explicit`                                          |
+| VHDL                  | Dependencies | `-defercheck -nocheck -permissive`                   |
+| VHDL                  | Single       | `-check_synthesis -lint -rangecheck -pedanticerrors` |
+| Verilog/SystemVerilog | Global       | None                                                 |
+| Verilog/SystemVerilog | Dependencies | `-permissive`                                        |
+| Verilog/SystemVerilog | Single       | `-lint -pedanticerrors -hazards`                     |
 
 * GHDL
 
-| Language      | Flags                        |
-| :---:         | :---                         |
-| VHDL          | `-fexplicit -frelaxed-rules` |
-| Verilog       | N/A                          |
-| SystemVerilog | N/A                          |
+| Language      | Scope        | Flags                        |
+| :---:         | :---:        | :---                         |
+| VHDL          | Global       | `-fexplicit -frelaxed-rules` |
+| VHDL          | Dependencies | None                         |
+| VHDL          | Single       | None                         |
+| Verilog       | N/A          | N/A                          |
+| SystemVerilog | N/A          | N/A                          |
+
+* XVHDL
+
+XVHDL has no default flags set.
 
 ## Environment variables
 
